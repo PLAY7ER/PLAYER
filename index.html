@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PLAYER 7</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #121212;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      color: #1DB954;
+      margin-top: 30px;
+      font-size: 3em;
+    }
+    .bio {
+      margin-top: -10px;
+      font-size: 1.1em;
+      color: #b3b3b3;
+    }
+    .spotify-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background-color: #1DB954;
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background-color 0.3s ease;
+    }
+    .spotify-button:hover {
+      background-color: #1ed760;
+    }
+    .scene {
+      width: 200px;
+      height: 200px;
+      margin: 40px auto;
+      perspective: 600px;
+    }
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotate 20s infinite linear;
+    }
+    @keyframes rotate {
+      from { transform: rotateX(-20deg) rotateY(0deg); }
+      to { transform: rotateX(-20deg) rotateY(360deg); }
+    }
+    .face {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(30, 30, 30, 0.9);
+      border: 2px solid #1DB954;
+      cursor: pointer;
+      text-align: center;
+      padding: 10px;
+    }
+    .face1 { transform: rotateY(0deg) translateZ(100px); }
+    .face2 { transform: rotateY(90deg) translateZ(100px); }
+    .face3 { transform: rotateY(180deg) translateZ(100px); }
+    .face4 { transform: rotateY(-90deg) translateZ(100px); }
+    .face5 { transform: rotateX(90deg) translateZ(100px); }
+    .face6 { transform: rotateX(-90deg) translateZ(100px); }
+
+    iframe {
+      margin-top: 30px;
+      width: 90%;
+      max-width: 500px;
+      height: 166px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>PLAYER 7</h1>
+  <div class="bio">Electronic music for cosmic journeys.</div>
+  <a class="spotify-button" href="https://open.spotify.com/intl-es/artist/5MV2vByeAhnyKB8NLMdEpU?si=AmUulwK4SmyqSCmbdAmpEA" target="_blank">
+    Listen on Spotify
+  </a>
+
+  <div class="scene">
+    <div class="cube">
+      <div class="face face1" onclick="play('neptuno')">N E P T U N O</div>
+      <div class="face face2" onclick="play('urano')">U R A N O</div>
+      <div class="face face3" onclick="play('saturno')">S A T U R N O</div>
+      <div class="face face4" onclick="clearPlayer()">PLAYER 7</div>
+      <div class="face face5" onclick="clearPlayer()">EXPERIENCE</div>
+      <div class="face face6" onclick="clearPlayer()">LISTEN NOW</div>
+    </div>
+  </div>
+
+  <div id="player"></div>
+
+  <script>
+    const player = document.getElementById('player');
+    const embeds = {
+      'neptuno': '<iframe src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/o-c-player-seven/n-e-p-t-u-n-o&color=%231DB954&auto_play=true"></iframe>',
+      'urano': '<iframe src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/o-c-player-seven/u-r-a-n-o&color=%231DB954&auto_play=true"></iframe>',
+      'saturno': '<iframe src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/o-c-player-seven/s-a-t-u-r-n-o&color=%231DB954&auto_play=true"></iframe>'
+    };
+
+    function play(track) {
+      player.innerHTML = embeds[track] || '';
+    }
+
+    function clearPlayer() {
+      player.innerHTML = '';
+    }
+  </script>
+</body>
+</html>
